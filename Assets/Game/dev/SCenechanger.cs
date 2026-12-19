@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
+using System.Threading.Tasks;
 public class SCenechanger : MonoBehaviour
 {
     [SerializeField] private GameObject menupanel;
@@ -10,8 +10,9 @@ public class SCenechanger : MonoBehaviour
         Application.Quit();
     }
 
-    void offmenu()
-    {
+    async  void offmenu()
+    { 
+        await Task.Delay(1000);
         menupanel.SetActive(false);
     }
 

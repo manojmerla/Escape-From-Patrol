@@ -155,3 +155,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::score
   value: 1
+  coinSound: {fileID: 8300000, guid: 142a1264f008d9b498e5098160bfd03b, type: 3}

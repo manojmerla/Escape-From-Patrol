@@ -4,15 +4,21 @@ using UnityEngine.UI;
 public class Enemy : MonoBehaviour
 {
     public static Enemy instance;
-    [SerializeField]private GameObject panel;
+    [SerializeField] private GameObject panel;
 
     public Transform[] points;
-    public float speed = 2f;
+    public float speed = 1f;
+
+    public float speedIncrease = 0.5f;
+    public int scoreInterval = 10;
 
     public Transform target;
 
     private int index = 0;
     private bool isChasing = false;
+    private int currentLevel = 0;
+    public AudioClip end;
+    public AudioSource audioSource;
 
     void Awake()
     {
@@ -27,6 +33,17 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
+        if (scoremanger.instance != null)
+        {
+            int newLevel = scoremanger.instance.Score / scoreInterval;
+
+            if (newLevel > currentLevel)
+            {
+                currentLevel = newLevel;
+                speed += speedIncrease;
+            }
+        }
+
         transform.position = Vector2.MoveTowards(
             transform.position,
             target.position,
@@ -36,6 +53,7 @@ public class Enemy : MonoBehaviour
         if (!isChasing && Vector2.Distance(transform.position, target.position) < 0.1f)
         {
             index++;
+
             if (index >= points.Length)
                 index = 0;
 
@@ -54,11 +72,16 @@ public class Enemy : MonoBehaviour
         isChasing = false;
         target = points[index];
     }
-   void OnCollisionEnter2D (Collision2D other)
-   {
-    if(other.gameObject.CompareTag("Me"))
+
+   async void OnCollisionEnter2D(Collision2D other)
+{
+    if (other.gameObject.CompareTag("Me"))
     {
-       panel.SetActive(true);
+        audioSource.PlayOneShot(end);
+        panel.SetActive(true);
+
+        await System.Threading.Tasks.Task.Delay(1000);
+        audioSource.enabled = false;
     }
-   } 
+}
 }
