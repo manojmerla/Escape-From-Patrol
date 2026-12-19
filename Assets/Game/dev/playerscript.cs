@@ -13,7 +13,7 @@ public class playerscript : MonoBehaviour
         float movev = Input.GetAxis("Vertical");
 
         direction = new Vector2(moveh * speed, movev * speed).normalized;
-        rb.velocity = new Vector2(direction.x * speed, direction.y * speed);
+        rb.linearVelocity = new Vector2(direction.x * speed, direction.y * speed);
 
         if (moveh != 0 || movev != 0)
             aim.SetBool("Walk", true);
