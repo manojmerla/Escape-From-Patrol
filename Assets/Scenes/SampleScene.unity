@@ -3582,6 +3582,7 @@ GameObject:
   - component: {fileID: 6358677912699549635}
   - component: {fileID: 3516859772153143563}
   - component: {fileID: 7118016496486957109}
+  - component: {fileID: 7118016496486957110}
   m_Layer: 0
   m_Name: enemy
   m_TagString: Untagged
@@ -3664,6 +3665,28 @@ MonoBehaviour:
   target: {fileID: 1505834778}
   end: {fileID: 8300000, guid: adac515390b21844dbcd932d7e335dc8, type: 3}
   audioSource: {fileID: 246982312}
+--- !u!95 &7118016496486957110
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4621952901487972440}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 00b204167fea4cc4f805db821ce798ab, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
